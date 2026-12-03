@@ -16,6 +16,17 @@ Windows startup and presentation, the D3D12 debug-layer run, and the
 cross-backend numerical comparison remain to be verified on Windows.
 Committed screenshots were made with the former renderer.
 
+## GitHub Actions
+
+[Pomelo CI](../.github/workflows/ci.yml) builds Debug and Release with MSVC/NMAKE,
+runs the CPU tests and the D3D12 solver test using WARP, and captures a small
+offscreen Twin Plumes frame. A separate Ubuntu job builds the pinned historical
+Vulkan checkout on lavapipe solely to produce reference fields; Linux is not
+an application target. The parity job compares all five fields after one step
+and reports the maximum and RMS errors. This short CI test does not replace
+the longer trajectory or real-GPU presentation checks below. Check the capture
+log to see whether the optional D3D12 debug layer was enabled on the runner.
+
 ## Windows build and behavior
 
 On Windows 11, install the Windows **Graphics Tools** optional feature to
